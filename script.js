@@ -348,3 +348,33 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+// Hamburger menu toggle
+const toggleBtn = document.querySelector(".nav-toggle");
+const navMenu = document.querySelector(".nav-menu");
+
+// Toggle menu open/close
+toggleBtn.addEventListener("click", (e) => {
+  e.stopPropagation(); // Prevent body click from firing
+  toggleBtn.classList.toggle("active");
+  navMenu.classList.toggle("active");
+});
+
+// Close menu when clicking any link
+document.querySelectorAll(".nav-menu a").forEach(link => {
+  link.addEventListener("click", () => {
+    navMenu.classList.remove("active");
+    toggleBtn.classList.remove("active");
+  });
+});
+
+// CLOSE WHEN CLICKING OUTSIDE
+document.addEventListener("click", (e) => {
+  const clickedInsideMenu = navMenu.contains(e.target);
+  const clickedToggle = toggleBtn.contains(e.target);
+
+  if (!clickedInsideMenu && !clickedToggle) {
+    navMenu.classList.remove("active");
+    toggleBtn.classList.remove("active");
+  }
+});
